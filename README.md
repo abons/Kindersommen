@@ -1,0 +1,20 @@
+# Kindersommen
+
+Een PWA om sommen te oefenen, voor kinderen van een jaar of acht. Zusje van
+[Kinderwoordjes](https://github.com/abons/Kinderwoordjes): zelfde opzet, maar met sommen.
+
+Kies een soort som: **plus** en **min** (tot 20 of tot 100), **tafels**, **delen** of alles **door
+elkaar**. Een ronde is tien sommen. Bij elke som staan drie antwoorden; fout schudt en wordt grijs,
+je mag het nog eens proberen. Een som telt alleen voor de uitslag als hij in één keer goed was. Na
+tien sommen zie je de uitslag met sterren, en je beste uitslag staat op de tegel.
+
+De foute antwoorden lijken op echte vergissingen: één ernaast, een tiental ernaast, of bij tafels
+een rij ernaast (7 × 8 → 49 of 63).
+
+Gewone HTML + JavaScript, geen framework, geen build-stap, geen reclame en geen tracking. Na het
+eerste bezoek werkt alles offline (service worker; verhoog `VERSION` in `sw.js` bij elke wijziging).
+
+- `sommen.js` maakt de sommen, `app.js` is het scherm.
+- `node scripts/test.mjs` loopt 140.000 sommen na: het antwoord klopt, drie verschillende keuzes,
+  precies één goed.
+- Proberen: `npx serve .` of een andere statische server in deze map.

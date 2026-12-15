@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kindersommen</title>
+<meta name="description" content="Sommen oefenen voor kinderen van een jaar of acht: plus, min, tafels en delen. Kies uit drie antwoorden. Gratis, zonder reclame, werkt offline.">
+<meta name="theme-color" content="#f1ebff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root { --bg:#f1ebff; --text:#33294d; --card:#fff; --shadow:0 6px 0 rgba(0,0,0,.12); --goed:#2e7d32; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overscroll-behavior:none; }
+  body { background:var(--bg); color:var(--text); overflow:hidden; user-select:none; -webkit-user-select:none;
+    -webkit-touch-callout:none; touch-action:manipulation;
+    font-family:"Comic Sans MS","Chalkboard SE","Baloo 2",ui-rounded,system-ui,sans-serif; }
+  .screen { position:fixed; inset:0; display:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .screen.on { display:flex; }
+  button { font:inherit; color:var(--text); border:0; }
+
+  #home { flex-direction:column; }
+  #home header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px 4px; }
+  #home h1 { margin:0; font-size:clamp(24px,6vw,40px); }
+  #installeer[hidden] { display:none; }
+  #installeer { font-size:28px; width:56px; height:56px; border-radius:50%; background:var(--card); box-shadow:var(--shadow); }
+  #soorten { flex:1; overflow-y:auto; display:grid; gap:16px; padding:12px 16px 24px;
+    grid-template-columns:repeat(auto-fill,minmax(min(42vw,190px),1fr)); align-content:start; }
+  .soort { border-radius:28px; padding:14px 8px 12px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; align-items:center; gap:4px; font-size:clamp(18px,4.6vw,26px); font-weight:bold; }
+  .soort .teken { font-size:clamp(52px,15vw,84px); line-height:1; }
+  .soort .beste { font-size:.7em; font-weight:normal; min-height:1.3em; opacity:.8; }
+  .soort:active, .keuze:active, .knop:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.12); }
+
+  .huis { position:absolute; top:calc(env(safe-area-inset-top) + 14px); left:calc(env(safe-area-inset-left) + 14px);
+    width:64px; height:64px; border-radius:50%; background:var(--card); box-shadow:var(--shadow); font-size:30px; line-height:1; padding:0; }
+
+  /* bovenaan tien bolletjes (één per som), in het midden de som, onderaan drie antwoorden */
+  #spel { flex-direction:column; align-items:center; justify-content:center; gap:5vh; }
+  #bolletjes { position:absolute; top:calc(env(safe-area-inset-top) + 36px); left:96px; right:16px; display:flex; justify-content:center; gap:min(1.6vw,10px); }
+  #bolletjes i { width:min(5.4vw,22px); aspect-ratio:1; border-radius:50%; background:rgba(0,0,0,.12); }
+  #bolletjes i.goed { background:#66bb6a; } #bolletjes i.half { background:#ffb74d; } #bolletjes i.nu { outline:3px solid var(--text); outline-offset:2px; }
+  #som { font-size:min(17vw,15vh); font-weight:bold; letter-spacing:.02em; white-space:nowrap; }
+  #som b { color:#9575cd; } #som.klaar b { color:var(--goed); }
+  #keuzes { display:flex; gap:min(4vw,28px); }
+  .keuze { width:min(28vw,22vh); aspect-ratio:1; border-radius:24px; background:var(--card); box-shadow:var(--shadow);
+    font-size:min(12vw,9.5vh); font-weight:bold; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; }
+  .keuze.fout { animation:nee .4s; opacity:.3; transition:opacity .3s .4s; }
+  .keuze.goed { background:#a5d6a7; animation:pop .35s cubic-bezier(.3,1.6,.6,1); }
+  @media (orientation: landscape) {
+    #spel { gap:4vh; }
+    #som { font-size:min(13vw,24vh); }
+    .keuze { width:min(18vw,30vh); font-size:min(8vw,13vh); }
+  }
+
+  #klaar { flex-direction:column; align-items:center; justify-content:center; gap:3vh; text-align:center; padding-left:16px; padding-right:16px; }
+  #sterren { font-size:min(18vw,14vh); line-height:1.1; min-height:1.1em; }
+  #uitslag { font-size:clamp(34px,10vw,72px); font-weight:bold; }
+  #lof { font-size:clamp(22px,6vw,36px); }
+  .knop { border-radius:24px; background:#b39ddb; box-shadow:var(--shadow); font-size:clamp(22px,6vw,32px); font-weight:bold; padding:16px 28px; margin-top:2vh; }
+
+  .pop { animation:pop .35s cubic-bezier(.3,1.6,.6,1); }
+  @keyframes pop { from { transform:scale(.8); opacity:.5; } to { transform:scale(1); opacity:1; } }
+  @keyframes nee { 20% { translate:-10px; } 40% { translate:10px; } 60% { translate:-6px; } 80% { translate:6px; } }
+  @media (prefers-reduced-motion: reduce) { .pop, .keuze.fout, .keuze.goed { animation:flits .3s; } }
+  @keyframes flits { 50% { opacity:.55; } }
+</style>
+</head>
+<body>
+<section id="home" class="screen on">
+  <header><h1>Sommen</h1><button id="installeer" aria-label="Installeren als app" hidden>📲</button></header>
+  <div id="soorten"></div>
+</section>
+<section id="spel" class="screen" aria-live="polite">
+  <button id="terug" class="huis" aria-label="Terug naar het begin">🏠</button>
+  <div id="bolletjes" aria-hidden="true"></div>
+  <div id="som"></div>
+  <div id="keuzes"></div>
+</section>
+<section id="klaar" class="screen" aria-live="polite">
+  <button id="klaarTerug" class="huis" aria-label="Terug naar het begin">🏠</button>
+  <div id="sterren"></div>
+  <div id="uitslag"></div>
+  <div id="lof"></div>
+  <button id="nogEens" class="knop">Nog een keer</button>
+</section>
+<script src="sommen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
