@@ -1,5 +1,7 @@
 # Kindersommen
 
+**▶ Open de app: <https://abons.github.io/Kindersommen/>**
+
 Een PWA om sommen te oefenen, voor kinderen van een jaar of acht. Zusje van
 [Kinderwoordjes](https://github.com/abons/Kinderwoordjes): zelfde opzet, maar met sommen.
 
