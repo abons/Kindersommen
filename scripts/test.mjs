@@ -17,6 +17,7 @@ for (const s of SOORTEN) {
     if (som.tekst === vorige?.tekst) fout("zelfde som twee keer achter elkaar");
     if (s.id.endsWith("20") && Math.max(...som.tekst.split(" ").filter((x) => /\d/.test(x)).map(Number), som.goed) > 20) fout("boven de 20");
     if (s.id.endsWith("100") && Math.max(...som.tekst.split(" ").filter((x) => /\d/.test(x)).map(Number), som.goed) > 100) fout("boven de 100");
+    if ((s.id === "verhaal") !== !!som.verhaal || /undefined|NaN|\$\{/.test(som.verhaal ?? "")) fout("verhaal ontbreekt of is kapot");
     vorige = som;
   }
 }

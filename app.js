@@ -55,8 +55,9 @@ function begin() {
 function nieuweSom() {
   rondeNr++; opgelost = false; fouten = 0;
   huidig = maakSom(soort, huidig?.tekst);
-  som.className = "";
-  som.innerHTML = `${huidig.tekst} = <b>?</b>`;
+  // een verhaaltjessom toont eerst alleen het verhaal; de kale som komt pas als het antwoord goed is
+  som.className = huidig.verhaal ? "verhaal" : "";
+  if (huidig.verhaal) som.textContent = huidig.verhaal; else som.innerHTML = `${huidig.tekst} = <b>?</b>`;
   keuzes.innerHTML = huidig.keuzes.map((k) => `<button class="keuze">${k}</button>`).join("");
   [...keuzes.children].forEach((b, i) => opTik(b, () => kies(i)));
   bolletjes.children[nr].classList.add("nu");
@@ -77,7 +78,8 @@ function kies(i) {
   const ronde = rondeNr;
   const verder = () => { if (ronde === rondeNr && spel.classList.contains("on")) nr < AANTAL ? nieuweSom() : uitslag(); };
   // tabblad weg of telefoon op slot: de volgende som pas als je terugkomt
-  setTimeout(() => document.hidden ? document.addEventListener("visibilitychange", verder, { once: true }) : verder(), 1100);
+  setTimeout(() => document.hidden ? document.addEventListener("visibilitychange", verder, { once: true }) : verder(),
+    huidig.verhaal ? 2200 : 1100); // bij een verhaaltje even tijd om de som erachter te lezen
 }
 function uitslag() {
   const beste = Math.max(score, Number(store.get("beste." + soort.id)) || 0);

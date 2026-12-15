@@ -44,6 +44,8 @@
   #bolletjes i.goed { background:#66bb6a; } #bolletjes i.half { background:#ffb74d; } #bolletjes i.nu { outline:3px solid var(--text); outline-offset:2px; }
   #som { font-size:min(17vw,15vh); font-weight:bold; letter-spacing:.02em; white-space:nowrap; }
   #som b { color:#9575cd; } #som.klaar b { color:var(--goed); }
+  #som.verhaal { font-size:clamp(22px,min(6.4vw,4.4vh),40px); font-weight:normal; letter-spacing:0; white-space:normal; line-height:1.4;
+    max-width:34em; margin:0 20px; padding:18px 22px; border-radius:24px; background:var(--card); box-shadow:var(--shadow); }
   #keuzes { display:flex; gap:min(4vw,28px); }
   .keuze { width:min(28vw,22vh); aspect-ratio:1; border-radius:24px; background:var(--card); box-shadow:var(--shadow);
     font-size:min(12vw,9.5vh); font-weight:bold; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; }
@@ -52,6 +54,7 @@
   @media (orientation: landscape) {
     #spel { gap:4vh; }
     #som { font-size:min(13vw,24vh); }
+    #som.verhaal { font-size:clamp(18px,6vh,34px); margin-top:8vh; padding:12px 20px; }
     .keuze { width:min(18vw,30vh); font-size:min(8vw,13vh); }
   }
 
