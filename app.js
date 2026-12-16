@@ -57,8 +57,9 @@ function nieuweSom() {
   huidig = maakSom(soort, huidig?.tekst);
   // een verhaaltjessom toont eerst alleen het verhaal; de kale som komt pas als het antwoord goed is
   som.className = huidig.verhaal ? "verhaal" : "";
-  if (huidig.verhaal) som.textContent = huidig.verhaal; else som.innerHTML = `${huidig.tekst} = <b>?</b>`;
-  keuzes.innerHTML = huidig.keuzes.map((k) => `<button class="keuze">${k}</button>`).join("");
+  som.style.setProperty("--n", Math.max(9, huidig.toon.length - 1 + String(huidig.goed).length)); // lange som, kleinere letters: hij moet op één regel passen
+  if (huidig.verhaal) som.textContent = huidig.verhaal; else som.innerHTML = huidig.toon.replace("?", "<b>?</b>");
+  keuzes.innerHTML = huidig.keuzes.map((k) => `<button class="keuze${k > 999 ? " lang" : ""}">${k}</button>`).join("");
   [...keuzes.children].forEach((b, i) => opTik(b, () => kies(i)));
   bolletjes.children[nr].classList.add("nu");
   for (const el of [som, keuzes]) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
@@ -70,7 +71,7 @@ function kies(i) {
   opgelost = true;
   b.classList.add("goed");
   som.className = "klaar";
-  som.innerHTML = `${huidig.tekst} = <b>${huidig.goed}</b>`;
+  som.innerHTML = huidig.toon.replace("?", `<b>${huidig.goed}</b>`);
   const bol = bolletjes.children[nr];
   bol.classList.remove("nu"); bol.classList.add(fouten ? "half" : "goed");
   if (!fouten) score++;

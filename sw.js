@@ -1,6 +1,6 @@
 /* Cache-first service worker: de hele app gaat bij installatie in de cache, dus alles werkt offline.
  * Verhoog VERSION bij elke wijziging, anders houden terugkerende bezoekers de oude versie. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = ["./", "index.html", "app.js", "sommen.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
